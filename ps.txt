@@ -1,0 +1,21 @@
+$services = @(
+    "DiagTrack",          # Telemetry
+    "dmwappushservice",
+    "MapsBroker",
+    "WSearch",            # Windows Search indexing
+    "Fax",
+    "RetailDemo",
+    "RemoteRegistry",
+    "XblGameSave",
+    "XboxGipSvc",
+    "XboxNetApiSvc",
+    "PrintNotify",
+    "WerSvc"              # Error reporting
+)
+
+foreach ($svc in $services) {
+    Stop-Service -Name $svc -ErrorAction SilentlyContinue
+    Set-Service -Name $svc -StartupType Disabled -ErrorAction SilentlyContinue
+}
+
+Write-Host "Selected unnecessary services disabled."
